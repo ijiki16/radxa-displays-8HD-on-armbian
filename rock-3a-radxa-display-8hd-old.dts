@@ -1,0 +1,281 @@
+/dts-v1/;
+
+/ {
+
+	metadata {
+		title = "Enable Radxa Display 8HD";
+		compatible = "radxa,rock-3a";
+		category = "display";
+		exclusive = "video_phy1", "GPIO3_C4", "GPIO0_B6", "GPIO3_B2";
+		description = "Enable Radxa Display 8HD";
+	};
+
+	fragment@0 {
+		target-path = "/";
+
+		__overlay__ {
+
+			vcc-mipi {
+				status = "okay";
+				compatible = "regulator-fixed";
+				regulator-name = "vcc_mipi";
+				vin-supply = <0xffffffff>;
+				regulator-boot-on;
+				regulator-min-microvolt = <0x325aa0>;
+				regulator-max-microvolt = <0x325aa0>;
+				enable-active-high;
+				regulator-always-on;
+				gpio = <0xffffffff 0x10 0x00>;
+				phandle = <0x01>;
+			};
+
+			backlight {
+				status = "okay";
+				compatible = "pwm-backlight";
+				pwms = <0xffffffff 0x00 0x61a8 0x00>;
+				brightness-levels = <0x00 0x14 0x14 0x15 0x15 0x16 0x16 0x17 0x17 0x18 0x18 0x19 0x19 0x1a 0x1a 0x1b 0x1b 0x1c 0x1c 0x1d 0x1d 0x1e 0x1e 0x1f 0x1f 0x20 0x20 0x21 0x21 0x22 0x22 0x23 0x23 0x24 0x24 0x25 0x25 0x26 0x26 0x27 0x28 0x29 0x2a 0x2b 0x2c 0x2d 0x2e 0x2f 0x30 0x31 0x32 0x33 0x34 0x35 0x36 0x37 0x38 0x39 0x3a 0x3b 0x3c 0x3d 0x3e 0x3f 0x40 0x41 0x42 0x43 0x44 0x45 0x46 0x47 0x48 0x49 0x4a 0x4b 0x4c 0x4d 0x4e 0x4f 0x50 0x51 0x52 0x53 0x54 0x55 0x56 0x57 0x58 0x59 0x5a 0x5b 0x5c 0x5d 0x5e 0x5f 0x60 0x61 0x62 0x63 0x64 0x65 0x66 0x67 0x68 0x69 0x6a 0x6b 0x6c 0x6d 0x6e 0x6f 0x70 0x71 0x72 0x73 0x74 0x75 0x76 0x77 0x78 0x79 0x7a 0x7b 0x7c 0x7d 0x7e 0x7f 0x80 0x81 0x82 0x83 0x84 0x85 0x86 0x87 0x88 0x89 0x8a 0x8b 0x8c 0x8d 0x8e 0x8f 0x90 0x91 0x92 0x93 0x94 0x95 0x96 0x97 0x98 0x99 0x9a 0x9b 0x9c 0x9d 0x9e 0x9f 0xa0 0xa1 0xa2 0xa3 0xa4 0xa5 0xa6 0xa7 0xa8 0xa9 0xaa 0xab 0xac 0xad 0xae 0xaf 0xb0 0xb1 0xb2 0xb3 0xb4 0xb5 0xb6 0xb7 0xb8 0xb9 0xba 0xbb 0xbc 0xbd 0xbe 0xbf 0xc0 0xc1 0xc2 0xc3 0xc4 0xc5 0xc6 0xc7 0xc8 0xc9 0xca 0xcb 0xcc 0xcd 0xce 0xcf 0xd0 0xd1 0xd2 0xd3 0xd4 0xd5 0xd6 0xd7 0xd8 0xd9 0xda 0xdb 0xdc 0xdd 0xde 0xdf 0xe0 0xe1 0xe2 0xe3 0xe4 0xe5 0xe6 0xe7 0xe8 0xe9 0xea 0xeb 0xec 0xed 0xee 0xef 0xf0 0xf1 0xf2 0xf3 0xf4 0xf5 0xf6 0xf7 0xf8 0xf9 0xfa 0xfb 0xfc 0xfd 0xfe 0xff>;
+				default-brightness-level = <0xc8>;
+				phandle = <0x02>;
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+			status = "okay";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			panel@0 {
+				status = "okay";
+				compatible = "simple-panel-dsi";
+				reg = <0x00>;
+				power-supply = <0x01>;
+				backlight = <0x02>;
+				width-mm = <0x6b>;
+				height-mm = <0xc7>;
+				dsi,flags = <0xa03>;
+				dsi,format = <0x00>;
+				dsi,lanes = <0x02>;
+				panel-init-sequence = [15 00 02 e0 00 15 00 02 e1 93 15 00 02 e2 65 15 00 02 e3 f8 15 00 02 80 03 15 00 02 e0 01 15 00 02 00 00 15 00 02 01 72 15 00 02 03 00 15 00 02 04 65 15 00 02 0c 74 15 00 02 17 00 15 00 02 18 b7 15 00 02 19 00 15 00 02 1a 00 15 00 02 1b b7 15 00 02 1c 00 15 00 02 24 fe 15 00 02 37 19 15 00 02 38 05 15 00 02 39 00 15 00 02 3a 01 15 00 02 3b 01 15 00 02 3c 70 15 00 02 3d ff 15 00 02 3e ff 15 00 02 3f ff 15 00 02 40 06 15 00 02 41 a0 15 00 02 43 1e 15 00 02 44 0f 15 00 02 45 28 15 00 02 4b 04 15 00 02 55 02 15 00 02 56 01 15 00 02 57 a9 15 00 02 58 0a 15 00 02 59 0a 15 00 02 5a 37 15 00 02 5b 19 15 00 02 5d 78 15 00 02 5e 63 15 00 02 5f 54 15 00 02 60 48 15 00 02 61 45 15 00 02 62 38 15 00 02 63 3d 15 00 02 64 28 15 00 02 65 43 15 00 02 66 41 15 00 02 67 43 15 00 02 68 62 15 00 02 69 50 15 00 02 6a 57 15 00 02 6b 49 15 00 02 6c 44 15 00 02 6d 37 15 00 02 6e 23 15 00 02 6f 10 15 00 02 70 78 15 00 02 71 63 15 00 02 72 54 15 00 02 73 49 15 00 02 74 45 15 00 02 75 38 15 00 02 76 3d 15 00 02 77 28 15 00 02 78 43 15 00 02 79 41 15 00 02 7a 43 15 00 02 7b 62 15 00 02 7c 50 15 00 02 7d 57 15 00 02 7e 49 15 00 02 7f 44 15 00 02 80 37 15 00 02 81 23 15 00 02 82 10 15 00 02 e0 02 15 00 02 00 47 15 00 02 01 47 15 00 02 02 45 15 00 02 03 45 15 00 02 04 4b 15 00 02 05 4b 15 00 02 06 49 15 00 02 07 49 15 00 02 08 41 15 00 02 09 1f 15 00 02 0a 1f 15 00 02 0b 1f 15 00 02 0c 1f 15 00 02 0d 1f 15 00 02 0e 1f 15 00 02 0f 5f 15 00 02 10 5f 15 00 02 11 57 15 00 02 12 77 15 00 02 13 35 15 00 02 14 1f 15 00 02 15 1f 15 00 02 16 46 15 00 02 17 46 15 00 02 18 44 15 00 02 19 44 15 00 02 1a 4a 15 00 02 1b 4a 15 00 02 1c 48 15 00 02 1d 48 15 00 02 1e 40 15 00 02 1f 1f 15 00 02 20 1f 15 00 02 21 1f 15 00 02 22 1f 15 00 02 23 1f 15 00 02 24 1f 15 00 02 25 5f 15 00 02 26 5f 15 00 02 27 57 15 00 02 28 77 15 00 02 29 35 15 00 02 2a 1f 15 00 02 2b 1f 15 00 02 58 40 15 00 02 59 00 15 00 02 5a 00 15 00 02 5b 10 15 00 02 5c 06 15 00 02 5d 40 15 00 02 5e 01 15 00 02 5f 02 15 00 02 60 30 15 00 02 61 01 15 00 02 62 02 15 00 02 63 03 15 00 02 64 6b 15 00 02 65 05 15 00 02 66 0c 15 00 02 67 73 15 00 02 68 09 15 00 02 69 03 15 00 02 6a 56 15 00 02 6b 08 15 00 02 6c 00 15 00 02 6d 04 15 00 02 6e 04 15 00 02 6f 88 15 00 02 70 00 15 00 02 71 00 15 00 02 72 06 15 00 02 73 7b 15 00 02 74 00 15 00 02 75 f8 15 00 02 76 00 15 00 02 77 d5 15 00 02 78 2e 15 00 02 79 12 15 00 02 7a 03 15 00 02 7b 00 15 00 02 7c 00 15 00 02 7d 03 15 00 02 7e 7b 15 00 02 e0 04 15 00 02 00 0e 15 00 02 02 b3 15 00 02 09 60 15 00 02 0e 2a 15 00 02 36 59 15 00 02 e0 00 15 00 02 80 01 15 00 02 e0 00 15 00 02 11 00 15 78 02 29 00];
+				panel-exit-sequence = <0x5000128 0x5000110>;
+				phandle = <0x07>;
+
+				display-timings {
+					native-mode = <0x03>;
+					phandle = <0x08>;
+
+					timing0 {
+						clock-frequency = <0x42c1d80>;
+						hactive = <0x320>;
+						vactive = <0x500>;
+						hsync-len = <0x14>;
+						hback-porch = <0x14>;
+						hfront-porch = <0x28>;
+						vsync-len = <0x04>;
+						vback-porch = <0x1c>;
+						vfront-porch = <0x1e>;
+						hsync-active = <0x00>;
+						vsync-active = <0x00>;
+						de-active = <0x00>;
+						pixelclk-active = <0x00>;
+						phandle = <0x03>;
+					};
+				};
+
+				ports {
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+
+					port@0 {
+						reg = <0x00>;
+
+						endpoint {
+							remote-endpoint = <0x04>;
+							phandle = <0x05>;
+						};
+					};
+				};
+			};
+
+			ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+
+				port@1 {
+					reg = <0x01>;
+
+					endpoint {
+						remote-endpoint = <0x05>;
+						phandle = <0x04>;
+					};
+				};
+			};
+		};
+	};
+
+	fragment@2 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@3 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@5 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	fragment@6 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+			status = "okay";
+			connect = <0xffffffff>;
+		};
+	};
+
+	fragment@7 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+			status = "okay";
+			pinctrl-0 = <0xffffffff>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			gt9xx@14 {
+				status = "okay";
+				compatible = "goodix,gt9xx";
+				reg = <0x14>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x06>;
+				touch-gpio = <0xffffffff 0x0e 0x04>;
+				reset-gpio = <0xffffffff 0x0a 0x00>;
+				max-x = <0x320>;
+				max-y = <0x500>;
+				tp-size = <0x2398>;
+				tp-supply = <0x01>;
+				phandle = <0x09>;
+			};
+		};
+	};
+
+	fragment@8 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+
+			gt9xx {
+
+				gt9xx-gpio {
+					rockchip,pins = <0x00 0x0e 0x00 0xffffffff 0x03 0x0a 0x00 0xffffffff>;
+					phandle = <0x06>;
+				};
+			};
+		};
+	};
+
+	fragment@9 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+			status = "okay";
+			pinctrl-0 = <0xffffffff>;
+		};
+	};
+
+	__symbols__ {
+		vcc_mipi = "/fragment@0/__overlay__/vcc-mipi";
+		backlight = "/fragment@0/__overlay__/backlight";
+		dsi_panel = "/fragment@1/__overlay__/panel@0";
+		disp_timings0 = "/fragment@1/__overlay__/panel@0/display-timings";
+		dsi0_timing0 = "/fragment@1/__overlay__/panel@0/display-timings/timing0";
+		panel_in_dsi = "/fragment@1/__overlay__/panel@0/ports/port@0/endpoint";
+		dsi_out_panel = "/fragment@1/__overlay__/ports/port@1/endpoint";
+		gt9xx = "/fragment@7/__overlay__/gt9xx@14";
+		gt9xx_gpio = "/fragment@8/__overlay__/gt9xx/gt9xx-gpio";
+	};
+
+	__fixups__ {
+		vcc3v3_sys = "/fragment@0/__overlay__/vcc-mipi:vin-supply:0";
+		gpio3 = "/fragment@0/__overlay__/vcc-mipi:gpio:0", "/fragment@7/__overlay__/gt9xx@14:reset-gpio:0";
+		pwm14 = "/fragment@0/__overlay__/backlight:pwms:0", "/fragment@9:target:0";
+		dsi1 = "/fragment@1:target:0";
+		dsi1_in_vp1 = "/fragment@2:target:0";
+		video_phy1 = "/fragment@3:target:0";
+		dsi1_in_vp0 = "/fragment@5:target:0";
+		route_dsi1 = "/fragment@6:target:0";
+		vp1_out_dsi1 = "/fragment@6/__overlay__:connect:0";
+		i2c3 = "/fragment@7:target:0";
+		i2c3m1_xfer = "/fragment@7/__overlay__:pinctrl-0:0";
+		gpio0 = "/fragment@7/__overlay__/gt9xx@14:touch-gpio:0";
+		pinctrl = "/fragment@8:target:0";
+		pcfg_pull_none = "/fragment@8/__overlay__/gt9xx/gt9xx-gpio:rockchip,pins:12";
+		pcfg_pull_up = "/fragment@8/__overlay__/gt9xx/gt9xx-gpio:rockchip,pins:28";
+		pwm14m0_pins = "/fragment@9/__overlay__:pinctrl-0:0";
+	};
+
+	__local_fixups__ {
+
+		fragment@1 {
+
+			__overlay__ {
+
+				panel@0 {
+					power-supply = <0x00>;
+					backlight = <0x00>;
+
+					display-timings {
+						native-mode = <0x00>;
+					};
+
+					ports {
+
+						port@0 {
+
+							endpoint {
+								remote-endpoint = <0x00>;
+							};
+						};
+					};
+				};
+
+				ports {
+
+					port@1 {
+
+						endpoint {
+							remote-endpoint = <0x00>;
+						};
+					};
+				};
+			};
+		};
+
+		fragment@7 {
+
+			__overlay__ {
+
+				gt9xx@14 {
+					pinctrl-0 = <0x00>;
+					tp-supply = <0x00>;
+				};
+			};
+		};
+	};
+};
